@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Design.PreviewWith>
@@ -55,5 +55,41 @@
             <Setter Property="Foreground" Value="White" />
         </Style>
     </ControlTheme>
+
+    <ControlTheme
+        x:Key="MessageCloseButton"
+        BasedOn="{StaticResource OverlayCloseButton}"
+        TargetType="Button">
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="4" />
+        <Style Selector="^:pointerover /template/ Border">
+            <Setter Property="Background" Value="{DynamicResource CaptionButtonClosePointeroverBackground}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ PathIcon">
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border">
+            <Setter Property="Background" Value="{DynamicResource CaptionButtonClosePressedBackground}" />
+        </Style>
+        <Style Selector="^:pressed /template/ PathIcon">
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Setter Property="Template">
+            <ControlTemplate TargetType="Button">
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="Transparent"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Viewbox>
+                        <PathIcon
+                            Foreground="{DynamicResource SemiColorText1}"
+                            Theme="{StaticResource InnerPathIcon}"
+                            Data="{DynamicResource SemiIconClose}" />
+                    </Viewbox>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
 
 </ResourceDictionary>

@@ -104,8 +104,8 @@ public class MessageBoxControl : DialogControlBase
 
     private void SetButtonVisibility()
     {
-        var closeButtonVisible = Buttons != MessageBoxButton.YesNo;
-        IsVisibleProperty.SetValue(closeButtonVisible, _closeButton);
+        //var closeButtonVisible = Buttons != MessageBoxButton.YesNo;
+        IsVisibleProperty.SetValue(true, _closeButton);
         switch (Buttons)
         {
             case MessageBoxButton.OK:
@@ -137,7 +137,7 @@ public class MessageBoxControl : DialogControlBase
         {
             MessageBoxButton.OK => MessageBoxResult.OK,
             MessageBoxButton.OKCancel => MessageBoxResult.Cancel,
-            MessageBoxButton.YesNo => MessageBoxResult.No,
+            MessageBoxButton.YesNo => MessageBoxResult.Cancel,
             MessageBoxButton.YesNoCancel => MessageBoxResult.Cancel,
             _ => MessageBoxResult.None
         };
